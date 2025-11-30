@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tạo Dàn Xổ Số – Tạo dàn 2D, 3D</title>
+    <meta
+      name="description"
+      content="Test your logic skills! Crack mysterious codes, unlock challenging puzzles, and master intricate lock mechanisms. Hundreds of levels await. Can you unlock them all? Perfect brain training adventure for puzzle lovers!"
+    />
+    <meta property="og:title" content="Tạo Dàn Xổ Số – Tạo dàn 2D, 3D" />
+    <meta
+      property="og:description"
+      content="Your personal AI math tutor for mastering mathematics."
+    />
+    <meta property="og:type" content="website" />
+    <!-- <link rel="icon" type="image/png" href="/favicon.png" /> -->
+
+    <!-- Bebas Neue + Inter -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- End gooogle fonts -->
+  </head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 Tạo Dàn Xổ Số</h1>
+            <p class="subtitle">Tạo dàn đề, tạo dàn xổ số, tạo dàn 2D, tạo dàn 3D tạo mức số, ghép dàn 3d, ghép dàn xiên</p>
+        </header>
+
+        <!-- TAB NAVIGATION -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('tab-tao-dan')">Tạo Dàn Số</button>
+            <button class="tab-btn" onclick="showTab('tab-muc-so')">Tạo Mức Số</button>
+            <button class="tab-btn" onclick="showTab('tab-tach-dan')">Tách Dàn</button>
+            <button class="tab-btn" onclick="showTab('tab-dac-biet')">Dàn Đặc Biệt</button>
+            <button class="tab-btn" onclick="showTab('tab-ghep-xien')">Ghép Xiên</button>
+        </div>
+
+        <!-- TAB 1: TẠO DÀN SỐ (Hiện tại) -->
+        <div id="tab-tao-dan" class="tab-content active">
+            <div class="main-content">
+                <div class="form-container">
+                    <h2>Tạo Dàn Số</h2>
+                    
+                    <div class="form-group">
+                        <label for="loaiDan">Loại Dàn:</label>
+                        <select id="loaiDan" class="form-control">
+                            <option value="2d">Dàn 2D (00-99)</option>
+                            <option value="3d">Dàn 3D (000-999)</option>
+                            <option value="4d">Dàn 4D (0000-9999)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soLuong">Số Lượng:</label>
+                        <input type="number" id="soLuong" class="form-control" value="10" min="1" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tuSo">Từ Số:</label>
+                        <input type="number" id="tuSo" class="form-control" value="0" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="denSo">Đến Số:</label>
+                        <input type="number" id="denSo" class="form-control" value="99" min="0">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="taoDan()">Tạo Dàn</button>
+                    <button class="btn btn-secondary" onclick="xoaKetQua('ketQua')">Xóa</button>
+                </div>
+
+                <div class="result-container">
+                    <h2>Kết Quả</h2>
+                    <div id="ketQua" class="result-box">
+                        <p class="placeholder">Nhấn "Tạo Dàn" để tạo số</p>
+                    </div>
+                    
+                    <div class="stats" id="stats" style="display: none;">
+                        <p>Tổng số: <span id="tongSo">0</span></p>
+                    </div>
+
+                    <button class="btn btn-success" onclick="saoChep('ketQua')" id="btnSaoChep" style="display: none;">
+                        📋 COPY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TẠO MỨC SỐ - LỌC DÀN 2D -->
+        <div id="tab-muc-so" class="tab-content">
+            <div class="main-content">
+                <div class="form-container">
+                    <h2>Tạo Mức Số - Lọc Dàn 2D</h2>
+                    
+                    <div class="form-group">
+                        <label>Nhập các số cần lọc (cách nhau bằng dấu phá, space hoặc enter):</label>
+                        <textarea id="soCanLoc" class="form-control" rows="5" placeholder="Ví dụ: 12, 34, 56
+hoặc: 12 34 56
+hoặc: 12
+34
+56"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chọn loại lọc:</label>
+                        <select id="loaiLoc" class="form-control">
+                            <option value="them">Thêm vào dàn</option>
+                            <option value="bo">Bỏ khỏi dàn</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="locDan()">Lọc Dàn</button>
+                    <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaLoc')">Xóa</button>
+                </div>
+
+                <div class="result-container">
+                    <h2>Kết Quả Lọc</h2>
+                    <div id="ketQuaLoc" class="result-box">
+                        <p class="placeholder">Nhập số và nhấn "Lọc Dàn"</p>
+                    </div>
+                    
+                    <div class="stats" id="statsLoc" style="display: none;">
+                        <p>Tổng số: <span id="tongSoLoc">0</span> số</p>
+                    </div>
+
+                    <button class="btn btn-success" onclick="saoChep('ketQuaLoc')" style="display: none;" id="btnCopyLoc">
+                        📋 COPY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: TÁCH DÀN -->
+        <div id="tab-tach-dan" class="tab-content">
+            <div class="main-content">
+                <div class="form-container">
+                    <h2>Tách Dàn</h2>
+                    
+                    <div class="form-group">
+                        <label>Nhập dàn số cần tách:</label>
+                        <textarea id="danCanTach" class="form-control" rows="5" placeholder="Ví dụ: 12, 34, 56, 78"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tách thành mỗi dàn:</label>
+                        <input type="number" id="soLuongTach" class="form-control" value="5" min="1">
+                        <small>Số lượng số trong mỗi dàn con</small>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="tachDan()">Tách Dàn</button>
+                    <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaTach')">Xóa</button>
+                </div>
+
+                <div class="result-container">
+                    <h2>Kết Quả Tách</h2>
+                    <div id="ketQuaTach" class="result-box">
+                        <p class="placeholder">Nhập dàn và nhấn "Tách Dàn"</p>
+                    </div>
+
+                    <button class="btn btn-success" onclick="saoChep('ketQuaTach')" style="display: none;" id="btnCopyTach">
+                        📋 COPY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: DÀN ĐẶC BIỆT -->
+        <div id="tab-dac-biet" class="tab-content">
+            <div class="main-content full-width">
+                <div class="special-container">
+                    <h2>Tạo Dàn Đặc Biệt</h2>
+                    
+                    <!-- Dàn theo Đầu -->
+                    <div class="special-section">
+                        <h3>🎯 Dàn theo Đầu</h3>
+                        <div class="form-row">
+                            <input type="text" id="danDau" class="form-control" placeholder="Nhập số đầu (0-9)" maxlength="1">
+                            <button class="btn btn-primary" onclick="taoDanDau()">Tạo</button>
+                            <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaDau')">Xóa</button>
+                        </div>
+                        <div id="ketQuaDau" class="result-box-inline"></div>
+                        <button class="btn btn-success btn-sm" onclick="saoChep('ketQuaDau')" style="display: none;" id="btnCopyDau">📋 COPY</button>
+                    </div>
+
+                    <!-- Dàn theo Đuôi -->
+                    <div class="special-section">
+                        <h3>🎯 Dàn theo Đuôi</h3>
+                        <div class="form-row">
+                            <input type="text" id="danDuoi" class="form-control" placeholder="Nhập số đuôi (0-9)" maxlength="1">
+                            <button class="btn btn-primary" onclick="taoDanDuoi()">Tạo</button>
+                            <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaDuoi')">Xóa</button>
+                        </div>
+                        <div id="ketQuaDuoi" class="result-box-inline"></div>
+                        <button class="btn btn-success btn-sm" onclick="saoChep('ketQuaDuoi')" style="display: none;" id="btnCopyDuoi">📋 COPY</button>
+                    </div>
+
+                    <!-- Dàn theo Tổng -->
+                    <div class="special-section">
+                        <h3>🎯 Dàn theo Tổng</h3>
+                        <div class="form-row">
+                            <input type="number" id="danTong" class="form-control" placeholder="Nhập tổng (0-18)" min="0" max="18">
+                            <button class="btn btn-primary" onclick="taoDanTong()">Tạo</button>
+                            <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaTong')">Xóa</button>
+                        </div>
+                        <div id="ketQuaTong" class="result-box-inline"></div>
+                        <button class="btn btn-success btn-sm" onclick="saoChep('ketQuaTong')" style="display: none;" id="btnCopyTong">📋 COPY</button>
+                    </div>
+
+                    <!-- Dàn theo Chạm -->
+                    <div class="special-section">
+                        <h3>🎯 Dàn theo Chạm</h3>
+                        <div class="form-row">
+                            <input type="text" id="danCham" class="form-control" placeholder="Nhập số chạm (0-9)" maxlength="1">
+                            <button class="btn btn-primary" onclick="taoDanCham()">Tạo</button>
+                            <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaCham')">Xóa</button>
+                        </div>
+                        <div id="ketQuaCham" class="result-box-inline"></div>
+                        <button class="btn btn-success btn-sm" onclick="saoChep('ketQuaCham')" style="display: none;" id="btnCopyCham">📋 COPY</button>
+                    </div>
+
+                    <!-- Dàn theo Bộ -->
+                    <div class="special-section">
+                        <h3>🎯 Dàn theo Bộ (Kép)</h3>
+                        <div class="form-row">
+                            <button class="btn btn-primary" onclick="taoDanKep()">Tạo Dàn Kép</button>
+                            <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaKep')">Xóa</button>
+                        </div>
+                        <div id="ketQuaKep" class="result-box-inline"></div>
+                        <button class="btn btn-success btn-sm" onclick="saoChep('ketQuaKep')" style="display: none;" id="btnCopyKep">📋 COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: GHÉP XIÊN (LÔ ĐÁ) -->
+        <div id="tab-ghep-xien" class="tab-content">
+            <div class="main-content">
+                <div class="form-container">
+                    <h2>Ghép Xiên (Lô Đá)</h2>
+                    
+                    <div class="form-group">
+                        <label>Nhập Dàn 1:</label>
+                        <textarea id="dan1" class="form-control" rows="3" placeholder="Ví dụ: 12, 34, 56"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nhập Dàn 2:</label>
+                        <textarea id="dan2" class="form-control" rows="3" placeholder="Ví dụ: 78, 90"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nhập Dàn 3 (tùy chọn):</label>
+                        <textarea id="dan3" class="form-control" rows="3" placeholder="Để trống nếu không dùng"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Loại Xiên:</label>
+                        <select id="loaiXien" class="form-control">
+                            <option value="2">Xiên 2</option>
+                            <option value="3">Xiên 3</option>
+                            <option value="4">Xiên 4</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="ghepXien()">Ghép Xiên</button>
+                    <button class="btn btn-secondary" onclick="xoaKetQua('ketQuaXien')">Xóa</button>
+                </div>
+
+                <div class="result-container">
+                    <h2>Kết Quả Ghép Xiên</h2>
+                    <div id="ketQuaXien" class="result-box">
+                        <p class="placeholder">Nhập các dàn và nhấn "Ghép Xiên"</p>
+                    </div>
+                    
+                    <div class="stats" id="statsXien" style="display: none;">
+                        <p>Tổng bộ: <span id="tongBoXien">0</span></p>
+                    </div>
+
+                    <button class="btn btn-success" onclick="saoChep('ketQuaXien')" style="display: none;" id="btnCopyXien">
+                        📋 COPY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <h2>✨ Tính Năng</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>🎯 Tạo Dàn 2D, 3D, 4D</h3>
+                    <p>Tạo dàn số ngẫu nhiên với khoảng và số lượng tùy chỉnh</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔍 Lọc và Tách Dàn</h3>
+                    <p>Lọc số theo điều kiện, tách dàn lớn thành dàn nhỏ</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚡ Dàn Đặc Biệt</h3>
+                    <p>Tạo dàn theo đầu, đuôi, tổng, chạm, bộ kép</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔗 Ghép Xiên</h3>
+                    <p>Ghép nhiều dàn thành xiên 2, 3, 4</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Tạo Dàn Xổ Số - Công cụ miễn phí | Trang web xem kết quả: <a href="https://xosovn.com" target="_blank">XosoVN.Com</a></p>
+        </footer>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
